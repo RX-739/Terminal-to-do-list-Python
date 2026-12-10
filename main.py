@@ -1,17 +1,37 @@
 import os 
 
-def todolist():
-    pass
-def About():
-    pass
-def TimeAndDate():
-    pass
-def Exit():
-    pass
-
-
-
 selection = 0
+
+def todolist():
+
+    selection = 1
+
+    while selection != 0:
+        print("      =============")
+        print("     ===To-do list===")
+        print("      =============")
+        print("\n")
+        print("0. Back")
+        print("1. Add a reminder")
+        print("2. Delete a reminder")
+        print("\n")
+        print("Reminders: ")
+
+        selection = int(input("_> "))
+
+        match selection:
+            case 0:
+                return
+            
+
+    
+
+def About():
+    print("Meow")
+
+def TimeAndDate():
+    print("Meow2")
+
 
 
 while selection != 4:
@@ -39,29 +59,3 @@ while selection != 4:
         case _:
             print("Incorrect value")
 
-def todolist():
-    while selection != 0:
-        print("      =============")
-        print("     ===To-do list===")
-        print("      =============")
-        print("\n")
-        print("0. Back")
-        print("1. Add a reminder")
-        print("2. Delete a reminder")
-        print("\n")
-        print("Reminders: ")
-
-        selection = int(input("_> "))
-
-        match selection:
-            case 0:
-                return
-            
-
-    
-
-def About():
-    print("Meow")
-
-def TimeAndDate():
-    print("Meow2")
