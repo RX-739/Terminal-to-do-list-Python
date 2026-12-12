@@ -4,7 +4,16 @@ selection = 0
 
 def todolist():
 
-    selection = 1
+    selection = -1
+    reminders = []
+    rows = 10
+    class reminderCount:
+        count = 0
+    number = 0
+    delete_selection = None
+
+
+
 
     while selection != 0:
         print("      =============")
@@ -17,11 +26,37 @@ def todolist():
         print("\n")
         print("Reminders: ")
 
+        for i, item in enumerate(reminders, start=1):
+            print(f"{i}. {item}")
+
         selection = int(input("_> "))
 
         match selection:
             case 0:
                 return
+            case 1:
+                if len(reminderCount) < rows:
+                   text = input("Type a reminder (No more than 100 characters): ")
+                   reminderCount.append(text[:100])
+                else:
+                    print("Reminder list is full!")
+            case 2:
+                if len(reminderCount) > 0:
+                    print("What reminder do you want to delete")
+
+                    try:
+                        delete_selection = int(input("Number: "))
+                    except ValueError:
+                        continue # redraw the menu
+
+                    if (delete_selection >= 1 and delete_selection <= reminderCount):
+                        reminders.pop(delete_selection - 1)
+                    else: 
+                        print("Invalid reminder number")
+                else: 
+                    print("There are no rmeinders to delete!")
+            case 3:
+                print("what")
             
 
     
