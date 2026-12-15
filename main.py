@@ -18,10 +18,9 @@ import os
 
 selection = 0
 
-def todolist():
+def todolist(reminders):
 
     selection = -1
-    reminders = []
     rows = 10
     # class reminderCount:
     #    count = 0
@@ -65,19 +64,23 @@ def todolist():
             case 2:
                 if len(reminders) > 0:
                     print("What reminder do you want to delete")
+                    
 
                     try:
                         delete_selection = int(input("Number: "))
                         os.system("clear")
                     except ValueError:
+                        os.system("clear")
                         continue # redraw the menu
 
                     if 1 <= delete_selection <= len(reminders):
                         reminders.pop(delete_selection - 1)
                     else: 
                         print("Invalid reminder number")
+                        
                 else: 
                     print("There are no rmeinders to delete!")
+                    
             
 
     
@@ -102,6 +105,7 @@ def About():
         try:
             selection = int(input("_> "))
         except ValueError:
+            os.system("clear")
             print("Please enter a number!")
             continue
 
@@ -129,6 +133,8 @@ def TimeAndDate():
                 return
 
 
+reminders = []
+selection = -1
 
 while selection != 4:
     print("      =============")
@@ -151,7 +157,7 @@ while selection != 4:
     match selection:
         case 1:
             os.system("clear")
-            todolist()
+            todolist(reminders)
         case 2:
             os.system("clear")
             About()
